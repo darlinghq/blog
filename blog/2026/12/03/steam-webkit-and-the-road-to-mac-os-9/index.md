@@ -114,22 +114,7 @@ We absolutely intend to support the opposite direction as well, running ARM64 ap
 
 We also plan to emulate the instructions that are missing on the Raspberry Pi, so that macOS ARM64 applications can run there. As mentioned in the [last post](/2026/11/16/appdb-and-old-games#arm64-builds-in-ci), applications built for Apple silicon may use instructions that Apple's CPUs have, but the Arm cores in the Raspberry Pi don't. Apple's compilers target the M1 by default, so this isn't limited to hand-optimized code: ordinary compiled code can contain these instructions too.
 
-The Raspberry Pi 4 (Cortex-A72) implements only the baseline ARMv8.0-A, so it misses the most:
-
-  * **LSE atomics** (ARMv8.1): `CAS`, `CASP`, `SWP`, `LDADD` and related instructions. The compiler uses these for ordinary atomic operations, so they show up almost everywhere.
-  * **Load-acquire RCpc** (ARMv8.3): `LDAPR`, which the compiler may use for acquire loads.
-  * **Rounding doubling multiply** (ARMv8.1): `SQRDMLAH` and `SQRDMLSH`.
-  * **Half-precision arithmetic** (ARMv8.2 FP16): FP16 versions of the scalar and vector floating-point instructions.
-  * **Dot product** (ARMv8.2): `SDOT` and `UDOT`.
-  * **Crypto extensions**: `AES*`, `SHA1*`, `SHA256*` and `PMULL`. The Pi 4's chip doesn't include them at all.
-
-The Raspberry Pi 5 (Cortex-A76) is ARMv8.2-A and has all of the above, but it still lacks several newer extensions:
-
-  * **JavaScript conversion** (ARMv8.3): `FJCVTZS`, used by JavaScript engines such as JavaScriptCore.
-  * **Complex numbers** (ARMv8.3): `FCMLA` and `FCADD`.
-  * **Flag manipulation** (ARMv8.4 and 8.5): `CFINV`, `RMIF`, `SETF8`, `SETF16`, `AXFLAG` and `XAFLAG`.
-  * **Rounding to integer** (ARMv8.5): `FRINT32Z`, `FRINT32X`, `FRINT64Z` and `FRINT64X`.
-  * **SHA-3 and SHA-512**: `EOR3`, `RAX1`, `XAR`, `BCAX` and `SHA512*`.
+The Raspberry Pi 4 (Cortex-A72) implements only the baseline ARMv8.0-A, so it is missing a lot: LSE atomics (`CAS`, `LDADD` and friends, which compilers use for ordinary atomic operations, so they show up almost everywhere), `LDAPR`, half-precision arithmetic, dot product instructions and the crypto extensions. The Raspberry Pi 5 (Cortex-A76) has all of those, but still lacks newer additions such as `FJCVTZS` (used by JavaScriptCore), complex number arithmetic, flag manipulation instructions and SHA-3/SHA-512.
 
 Fortunately, none of this requires emulating the whole CPU. Executing one of these instructions on a core that doesn't have it raises an "undefined instruction" exception, which we can catch and emulate in software before resuming the application.
 
