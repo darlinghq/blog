@@ -24,6 +24,8 @@ That being said, it's not all smooth sailing yet. We have seen reports that thin
 
 Performance is not top notch either. CEF makes a lot of Mach API calls, and that hits one of our weak spots. In Darling, Mach APIs are emulated by darlingserver, a user-space process: every Mach call turns into a round trip to another process instead of a direct call into the kernel, as it would be on macOS. If you know Wine, this is the same structural cost that wineserver has, and it's just as painful for applications that make many such calls.
 
+We're working on it, though. Just as this post was being written, we landed a multithreaded darlingserver, which should help with exactly this kind of workload. We also landed scrolling speed improvements in Cocotron, the basis of our AppKit implementation, which now uses the GPU together with NEON or AVX instructions to make scrolling smoother in applications like Notes.
+
 ## VLC
 
 VLC for macOS now runs under Darling as well. It works under Wayland too, which is a little funny, because as far as we know, the current stable release of VLC for Linux doesn't support Wayland natively. So in a way, running the macOS build through Darling gets you there sooner. Of course, a native Wayland build of VLC would still be the better option, because Darling's performance still isn't top notch.
@@ -38,7 +40,7 @@ See the [VLC entry in our AppDB](https://appdb.darlinghq.org/software/VLC) for d
 
 ![Cuphead running in Darling](./cuphead.jpg)
 
-Age of Empires II has also become playable.
+Age of Empires II has also become playable. This would not have been possible without MSLC, our new Metal shader compiler, which was critical to getting the game to work. MSLC is already very close to matching Apple's own Metal shader compiler.
 
 ![Age of Empires II running in Darling](./aoe2.jpg)
 
@@ -74,7 +76,17 @@ We're not focusing on old software only, though. Our contributors are also expan
 
 ![DEVONthink running in Darling](./devonthink.jpg)
 
-Some contributors have also been working on Xcode, Apple's own development environment and one of the most demanding applications on the platform. It's still early, but a current release, Xcode 26.3, already starts up and shows its welcome window.
+### Using the macOS Library Cache
+
+One of our contributors spent two weeks on a proof of concept that runs macOS applications, such as Notes, using the macOS library cache. It also provides the building blocks needed to run Catalyst applications, which are iPad applications brought over to the Mac.
+
+What makes this approach interesting is how the library cache works: it lets us draw the line between Darling's own libraries and macOS libraries wherever we want. Some libraries can come from Darling, and others straight from macOS, with data structures passed back and forth between the two. This lets Darling become much more of a drop-in replacement for macOS from an application's point of view.
+
+### SwiftUI and Xcode
+
+The GoPro application recently brought us SwiftUI, based on [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI), along with a myriad of smaller frameworks.
+
+All of this came together with Xcode, Apple's own development environment and one of the most demanding applications on the platform. Thanks to the library cache, SwiftUI and all the other symbols we have been adding all over the place, it took less than 24 hours to get Xcode 26.3 to start up and show its welcome window. It's still early, but it shows how much ground is already covered: each new application that runs brings more of the system along with it, so getting the next ones to work should become increasingly easy.
 
 ![Xcode 26.3's welcome window in Darling](./xcode.jpg)
 
@@ -88,13 +100,13 @@ The page below was rendered with our WebKit build:
 
 Our WebKit even supports WebGL. On macOS, WebKit doesn't implement WebGL directly on top of the GPU: it goes through ANGLE, a layer that translates WebGL's OpenGL ES calls into the platform's native graphics API. Supporting WebGL therefore means that ANGLE runs in Darling too, which is another good workout for our graphics stack.
 
-There is a catch, though. WebKit is huge, and it extends the full Darling build by many hours. That is a problem for GitHub's free CI, where a job is limited to 6 hours. We'll have to think out of the box to make it work, so don't be surprised that our CI is broken right now.
+There is a catch, though. WebKit is huge, and it extends the full Darling build by many hours. That is a problem for GitHub's free CI, where a job is limited to 6 hours. We'll have to think out of the box to make it work, so don't be surprised that our CI is broken right now. We're already working on making the CI build faster.
 
 ## What's Next
 
 ### Running Applications Across Architectures
 
-Running x86 applications on ARM64 already works experimentally. It is not merged into master yet, but it means that Intel Mac applications will be able to run on ARM64 Linux machines.
+Running x86 applications on ARM64 already works experimentally, using [FEX](https://fex-emu.com/). Support for x86-64 applications is in pretty good shape and should be merged into master soon, and i386 support is in the works as we speak. This means that Intel Mac applications will be able to run on ARM64 Linux machines.
 
 We absolutely intend to support the opposite direction as well, running ARM64 applications on x86-64 hosts. Rather than tying Darling to a single solution, we want to support pluggable emulators, so that different CPU emulators can be used depending on the host and the application.
 
