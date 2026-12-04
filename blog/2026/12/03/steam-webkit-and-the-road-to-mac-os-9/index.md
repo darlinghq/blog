@@ -18,6 +18,8 @@ CEF also works on Wayland. Fun fact: Wine added support for CEF on Wayland durin
 
 ![Steam running in Darling](./steam.jpg)
 
+If you look closely, Steam is warning us that "your current macOS version is unable to run 32-bit games". Nice try, Steam, but you don't know which "macOS" you're talking to. As we showed in our [last post](/2026/11/16/appdb-and-old-games#getting-old-games-running), this one can.
+
 That being said, it's not all smooth sailing yet. We have seen reports that things don't work as well on some hardware. That's not too surprising, because Steam touches some of the trickiest areas of the graphics stack, such as combining OpenGL with Vulkan (which is how we emulate Metal) and sharing buffers between them via DMA-BUF. These are exactly the areas where differences between GPU drivers show up.
 
 Performance is not top notch either. CEF makes a lot of Mach API calls, and that hits one of our weak spots. In Darling, Mach APIs are emulated by darlingserver, a user-space process: every Mach call turns into a round trip to another process instead of a direct call into the kernel, as it would be on macOS. If you know Wine, this is the same structural cost that wineserver has, and it's just as painful for applications that make many such calls.
@@ -72,9 +74,9 @@ We're not focusing on old software only, though. Our contributors are also expan
 
 ![DEVONthink running in Darling](./devonthink.jpg)
 
-Some contributors have also been working on Xcode, Apple's own development environment and one of the most demanding applications on the platform. It's still early, but a current release, Xcode 26.3, already gets as far as its first-launch screen, where you choose which platform components to install.
+Some contributors have also been working on Xcode, Apple's own development environment and one of the most demanding applications on the platform. It's still early, but a current release, Xcode 26.3, already starts up and shows its welcome window.
 
-![Xcode 26.3's first-launch screen in Darling](./xcode.png)
+![Xcode 26.3's welcome window in Darling](./xcode.jpg)
 
 ## WebKit
 
