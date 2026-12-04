@@ -90,6 +90,8 @@ All of this came together with Xcode, Apple's own development environment and on
 
 ![Xcode 26.3's welcome window in Darling](./xcode.jpg)
 
+A note on this screenshot: it was taken on ARM64 Linux, and Xcode was using native Apple libraries from the library cache described above. We're working on removing the need for these, so that Xcode can run on Darling's own implementations.
+
 ## WebKit
 
 Darling's build now includes Apple's WebKit. This is the engine behind Safari and behind every web view in a macOS application, so a lot of software depends on it, often in places you wouldn't expect.
