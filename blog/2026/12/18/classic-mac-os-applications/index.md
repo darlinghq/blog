@@ -1,6 +1,6 @@
 ---
 title: 'Classic Mac OS Applications in Darling'
-authors: [LubosD]
+authors: [LubosD, cristim]
 tags: [progress, games]
 ---
 
