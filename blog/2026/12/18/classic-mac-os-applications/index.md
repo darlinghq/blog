@@ -22,6 +22,8 @@ Once we had PowerPC CFM executables running, adding support for 68k executables 
 - mixed PowerPC and 68k executables, where code for both architectures lives in the same application, and
 - pre-CFM executables, the format used by Mac applications before PowerPC came along.
 
+This also works the other way around. The overlap between the classic Mac OS APIs and the Carbon-era APIs on Mac OS X is significant, so every classic application we get running exercises code that Carbon applications rely on too. Even very old applications help us find and fix bugs, which improves compatibility for Mac OS X software as well.
+
 Here is MacPaint 1.0 from 1984 running under Darling:
 
 ![MacPaint 1.0 from 1984 running in Darling](./macpaint.png)
