@@ -82,7 +82,7 @@ Darling no longer needs 32-bit x86 dependencies on the host. We have added suppo
 
 ## Xcode
 
-Xcode is one of the hardest applications we could aim for, and getting it to work is a long and slow process that stresses many parts of our code base (we track it in [darling#1733](https://github.com/darlinghq/darling/issues/1733)). It's a huge application built on top of private frameworks, Swift, AppKit and SwiftUI, and it exercises more of macOS than almost anything else. That is exactly why it's a useful target: every bug we fix for Xcode helps other applications too.
+Xcode is one of the hardest applications we could aim for. It uses a huge part of macOS, so getting it to work is a long and slow process, but every bug we fix along the way helps other applications too.
 
 A contributor spent about two months working on Xcode support in a fork. The result was far too large for us to merge as it was, but it showed us a lot, and we have been bringing the good parts of that work in as small, incremental improvements that we can review and test one at a time. We welcome contributions, but please keep them small: a focused change is much easier for us to review, test and merge than a large one.
 
