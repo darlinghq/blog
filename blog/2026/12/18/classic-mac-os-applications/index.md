@@ -80,7 +80,7 @@ Darling for ARM64 now supports ARMv8.0 and later, which means the Raspberry Pi 3
 
 Darling no longer needs 32-bit x86 dependencies on the host. We have added support for hosting 32-bit executables in 64-bit processes, so running i386 applications no longer requires installing 32-bit libraries on your Linux system. This change may introduce some regressions, but we're fixing them as we go. If you notice one, please let us know.
 
-## Xcode
+## Xcode progress
 
 Xcode is one of the hardest applications we could aim for. It uses a huge part of macOS, so getting it to work is a long and slow process, but every bug we fix along the way helps other applications too.
 
