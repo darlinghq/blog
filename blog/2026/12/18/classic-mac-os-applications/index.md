@@ -4,7 +4,7 @@ authors: [LubosD, cristim]
 tags: [progress, games]
 ---
 
-TODO: Intro.
+It's been a busy two weeks. Darling can now run classic Mac OS applications, from System 1 through Mac OS 9, thanks to a new PowerPC JIT and support for 68k executables. We also ship Apple's Chess.app, run ARM64 applications on x86-64 hosts, publish nightly builds, support the Raspberry Pi 3 and newer, and no longer need 32-bit x86 libraries on the host. On the Xcode front, Xcode 26.3 now opens projects, draws its source editor, builds a simple program and starts about three times faster than it did. Read on for the details, screenshots included.
 
 <!-- truncate -->
 
@@ -80,13 +80,13 @@ Darling for ARM64 now supports ARMv8.0 and later, which means the Raspberry Pi 3
 
 Darling no longer needs 32-bit x86 dependencies on the host. We have added support for hosting 32-bit executables in 64-bit processes, so running i386 applications no longer requires installing 32-bit libraries on your Linux system. This change may introduce some regressions, but we're fixing them as we go. If you notice one, please let us know.
 
-## Xcode progress
+## Xcode Progress
 
 Xcode is one of the hardest applications we could aim for. It uses a huge part of macOS, so getting it to work is a long and slow process, but every bug we fix along the way helps other applications too.
 
 A contributor spent about two months working on Xcode support in a fork. The result was far too large for us to merge as it was, but it showed us a lot, and we have been bringing the good parts of that work in as small, incremental improvements that we can review and test one at a time. We welcome contributions, but please keep them small: a focused change is much easier for us to review, test and merge than a large one.
 
-In our [last post](../../03/steam-webkit-and-the-road-to-mac-os-9/index.md), Xcode 26.3 had just started up and shown its welcome window, and it was still relying on native Apple libraries from the library cache for many libraries that Darling has, but that weren't yet good enough to run it. Two weeks later, it opens a project and draws its source editor:
+In our [last post](/2026/12/03/steam-webkit-and-the-road-to-mac-os-9), Xcode 26.3 had just started up and shown its welcome window, and it was still relying on native Apple libraries from the library cache for many libraries that Darling has, but that weren't yet good enough to run it. Two weeks later, it opens a project and draws its source editor:
 
 ![Xcode 26.3 showing a Swift source file under Darling](./xcode-editor.png)
 
