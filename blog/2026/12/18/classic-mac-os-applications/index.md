@@ -1,10 +1,10 @@
 ---
-title: 'Classic Mac OS Applications in Darling'
-authors: [LubosD]
-tags: [progress, games]
+title: 'Classic Mac OS Applications, ARM64 on x86-64 and Xcode Progress'
+authors: [LubosD, cristim]
+tags: [progress, games, xcode, appkit, arm64, appdb]
 ---
 
-TODO: Intro.
+It's been a busy two weeks. Darling can now run classic Mac OS applications, from System 1 through Mac OS 9, thanks to a new PowerPC JIT and support for 68k executables. We also ship Apple's Chess.app, run ARM64 applications on x86-64 hosts, publish nightly builds, support the Raspberry Pi 3 and newer, and no longer need 32-bit x86 libraries on the host. On the Xcode front, Xcode 26.3 now opens projects, draws its source editor, builds a simple program and starts about three times faster than it did. Meanwhile, the AppDB keeps growing thanks to your reports. Read on for the details, screenshots included.
 
 <!-- truncate -->
 
@@ -80,6 +80,30 @@ Darling for ARM64 now supports ARMv8.0 and later, which means the Raspberry Pi 3
 
 Darling no longer needs 32-bit x86 dependencies on the host. We have added support for hosting 32-bit executables in 64-bit processes, so running i386 applications no longer requires installing 32-bit libraries on your Linux system. This change may introduce some regressions, but we're fixing them as we go. If you notice one, please let us know.
 
+## Xcode Progress
+
+Xcode is one of the hardest applications we could aim for. It uses a huge part of macOS, so getting it to work is a long and slow process, but every bug we fix along the way helps other applications too.
+
+A contributor spent about two months working on Xcode support in a fork. The result was far too large for us to merge as it was, but it showed us a lot, and we have been bringing the good parts of that work in as small, incremental improvements that we can review and test one at a time. We welcome contributions, but please keep them small: a focused change is much easier for us to review, test and merge than a large one.
+
+In our [last post](/2026/12/03/steam-webkit-and-the-road-to-mac-os-9), Xcode 26.3 had just started up and shown its welcome window, and it was still relying on native Apple libraries from the library cache for many libraries that Darling has, but that weren't yet good enough to run it. Two weeks later, it opens a project and draws its source editor:
+
+![Xcode 26.3 showing a Swift source file under Darling](./xcode-editor.png)
+
+Darling's AppKit and SwiftUI now render Xcode's windows, and what remains are relatively minor glitches, like the garbled placeholder in the navigator's filter field at the bottom left. To be fair, this screenshot comes from a build that includes fixes which are not all merged yet, but they are on their way and we keep making progress.
+
+There is also a change you can't see. Until recently, Xcode only ran with a large set of libraries imported from a macOS dyld shared cache. Darling has its own version of 471 of those libraries, and none of them are imported anymore: in the run above, Xcode uses Darling's own copy of every one of them. Private frameworks that Darling doesn't have yet still come from the dyld cache, and our libraries still miss some symbols and stubs that the cached frameworks expect. We're filling those in and adding more private frameworks as we go.
+
+Xcode can also build programs now. Choosing Product > Build in the GUI compiles, links and signs a small Swift command-line tool, and the result runs under Darling.
+
+Startup was also painfully slow. From a cold start, Xcode took 52.4 seconds to show its editor window. We've done a lot of performance work since, across the dynamic linker, AppKit and the system libraries, and that is down to 17.6 seconds with the fixes we have kept so far, or 13.8 seconds in a local build that also compiles the core libraries with optimizations. For comparison, Xcode on an M1 Pro Mac shows a project window in about 5.6 seconds. That's a different machine, so take it as a rough reference, but it shows we're not there yet. More fixes are on the way.
+
+Very little of this work is specific to Xcode. Most of the fixes for UI correctness and performance went into AppKit, the SwiftUI support and the core system libraries, so they should help many other applications too.
+
+## AppDB
+
+The [AppDB](https://appdb.darlinghq.org/) keeps growing, and most of that growth now comes from you. Since our last post, [darlinghq/darling-appdb-database](https://github.com/darlinghq/darling-appdb-database) has merged more than 130 additions and updates, over 100 of them from ten community contributors. Every report tells us what works and what to fix next, so thank you all, and keep them coming!
+
 ## Sponsorship
 
 We have received an LLM sponsorship from [Total Hardware Domination](https://totalhardwaredomination.uk/). It is helping us accelerate compatibility in areas relevant to iOS development. Thank you!
@@ -87,3 +111,5 @@ We have received an LLM sponsorship from [Total Hardware Domination](https://tot
 We're making significant progress in this area, both in building iOS applications and in running them in the iOS Simulator. It's still too early to show any cool screenshots, though, so stay tuned.
 
 If you'd like to help us move faster, providing LLM accounts (seats) to the project is currently the most helpful thing you can do to accelerate our progress.
+
+If seats aren't an option for you, you can also support the project financially through our [OpenCollective](https://opencollective.com/darlinghq). The funds will be used to cover infrastructure and hosting costs, and perhaps LLM costs.
