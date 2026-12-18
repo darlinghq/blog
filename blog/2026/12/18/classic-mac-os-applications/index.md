@@ -77,3 +77,5 @@ Darling no longer needs 32-bit x86 dependencies on the host. We have added suppo
 We have received an LLM sponsorship from [Total Hardware Domination](https://totalhardwaredomination.uk/). It is helping us accelerate compatibility in areas relevant to iOS development. Thank you!
 
 We're making significant progress in this area, both in building iOS applications and in running them in the iOS Simulator. It's still too early to show any cool screenshots, though, so stay tuned.
+
+If you'd like to help us move faster, providing LLM accounts (seats) to the project is currently the most helpful thing you can do to accelerate our progress.
