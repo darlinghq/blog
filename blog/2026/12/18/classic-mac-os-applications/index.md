@@ -1,5 +1,5 @@
 ---
-title: 'Classic Mac OS Applications in Darling'
+title: 'Classic Mac OS Applications, ARM64 on x86-64 and Xcode Progress'
 authors: [LubosD, cristim]
 tags: [progress, games, xcode, appkit, arm64, appdb]
 ---
