@@ -98,7 +98,7 @@ Xcode can also build programs now. Choosing Product > Build in the GUI compiles,
 
 Startup was also painfully slow. From a cold start, Xcode took 52.4 seconds to show its editor window. We've done a lot of performance work since, across the dynamic linker, AppKit and the system libraries, and that is down to 17.6 seconds with the fixes we have kept so far, or 13.8 seconds in a local build that also compiles the core libraries with optimizations. For comparison, Xcode on an M1 Pro Mac shows a project window in about 5.6 seconds. That's a different machine, so take it as a rough reference, but it shows we're not there yet. More fixes are on the way.
 
-None of this work is specific to Xcode. Most of the fixes for UI correctness and performance went into AppKit, the SwiftUI support and the core system libraries, so they should help many other applications too.
+Very little of this work is specific to Xcode. Most of the fixes for UI correctness and performance went into AppKit, the SwiftUI support and the core system libraries, so they should help many other applications too.
 
 ## AppDB
 
