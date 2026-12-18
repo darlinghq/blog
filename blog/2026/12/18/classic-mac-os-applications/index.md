@@ -80,6 +80,24 @@ Darling for ARM64 now supports ARMv8.0 and later, which means the Raspberry Pi 3
 
 Darling no longer needs 32-bit x86 dependencies on the host. We have added support for hosting 32-bit executables in 64-bit processes, so running i386 applications no longer requires installing 32-bit libraries on your Linux system. This change may introduce some regressions, but we're fixing them as we go. If you notice one, please let us know.
 
+## Xcode
+
+Xcode is one of the hardest applications we could aim for, and getting it to work is tracked in [darling#1733](https://github.com/darlinghq/darling/issues/1733). It's a huge application built on top of private frameworks, Swift, AppKit and SwiftUI, and it exercises more of macOS than almost anything else. That is exactly why it's a useful target: every bug we fix for Xcode helps other applications too.
+
+Xcode 26.3 now starts under Darling on ARM64 and draws its source editor:
+
+![Xcode 26.3 showing a Swift source file under Darling](./xcode-editor.png)
+
+You can see the navigator, the jump bar, the toolbar and the first lines of a Swift file with syntax colouring. Darling's AppKit and SwiftUI now render Xcode's windows, and what remains are relatively minor glitches. The screenshot shows a few of them: the window chrome comes out solid red instead of the right colours, and the Activity View in the toolbar is still just a plain box. We know about both, so please don't read anything into the colours.
+
+There is also a change you can't see. Until recently, Xcode only ran with a large set of libraries imported from a macOS dyld shared cache. That is no longer the case: in the run above, none of the 471 libraries we used to import were imported, and Xcode runs entirely on libraries that Darling provides. As with the rest of Darling, this work is based on public SDK headers, documentation and black-box observation of behavior.
+
+Startup was also painfully slow. Measured from launching Xcode until the editor window is up (median of at least five runs, with nothing imported from the cache), it took 52.4 seconds from a cold start. With the performance fixes we have kept, that is down to 17.6 seconds, and to 13.8 seconds in a local build that also compiles the core libraries with optimizations enabled. For comparison, native Xcode on an M1 Pro Mac needs about 5.6 seconds to show a project window. That's a different machine and a slightly different endpoint, so take it as a rough reference. We're not there yet.
+
+Most of the gain came from many small fixes. In the dynamic linker, we replaced a linear scan in `free()` ([#79](https://github.com/darlinghq/darling-dyld/pull/79)), indexed loaded images by path ([#80](https://github.com/darlinghq/darling-dyld/pull/80)), built it with optimizations ([#81](https://github.com/darlinghq/darling-dyld/pull/81)) and cached directory listings while searching for libraries ([#85](https://github.com/darlinghq/darling-dyld/pull/85)). In AppKit, the layout solver now updates incrementally ([#1876](https://github.com/darlinghq/darling-cocotron/pull/1876), [#1877](https://github.com/darlinghq/darling-cocotron/pull/1877)), and drawing large surfaces got cheaper ([#1882](https://github.com/darlinghq/darling-cocotron/pull/1882), [#1886](https://github.com/darlinghq/darling-cocotron/pull/1886)). Process startup also got faster ([#4110](https://github.com/darlinghq/darling/pull/4110), [#4232](https://github.com/darlinghq/darling/pull/4232)). All of these are merged. A few more are still proposed, and the 13.8 second figure includes some of them.
+
+The biggest remaining costs we have measured are Swift protocol conformance lookups and waiting on locks in the system layer, so those are next.
+
 ## Sponsorship
 
 We have received an LLM sponsorship from [Total Hardware Domination](https://totalhardwaredomination.uk/). It is helping us accelerate compatibility in areas relevant to iOS development. Thank you!
