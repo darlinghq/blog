@@ -58,6 +58,12 @@ Darling now bundles Chess.app, the original chess game from Apple. Apple release
 
 ![Apple's Chess.app running in Darling](./chess.png)
 
+## ARM64 Applications on x86-64
+
+In the [last post](/2026/12/03/steam-webkit-and-the-road-to-mac-os-9#running-applications-across-architectures), we said we wanted to support running ARM64 applications on x86-64 hosts too. We've now integrated a version of Dynarmic into Darling, so ARM64 executables can run on x86-64 Linux. It hasn't been tested extensively yet, so expect rough edges.
+
+This completes the picture: i386, x86-64, ARM64, PowerPC and 68k code can now all run on both x86-64 and ARM64 Linux.
+
 ## Nightly Builds
 
 We now publish [nightly builds of Darling](https://downloads.darlinghq.org/#/nightly/).
