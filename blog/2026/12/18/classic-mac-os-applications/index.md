@@ -96,6 +96,10 @@ Xcode can also build macOS programs from its GUI now. Choosing Product > Build c
 
 Startup was also painfully slow. We've done a lot of performance work since, across the dynamic linker, AppKit and the system libraries, and Xcode now starts about three times faster than it did. More of those fixes are on the way.
 
+## AppDB
+
+The [AppDB](https://appdb.darlinghq.org/) keeps growing, and most of that growth now comes from you. Since our last post, [darlinghq/darling-appdb-database](https://github.com/darlinghq/darling-appdb-database) has merged more than 130 additions and updates, over 100 of them from ten community contributors. Every report tells us what works and what to fix next, so thank you all, and keep them coming!
+
 ## Sponsorship
 
 We have received an LLM sponsorship from [Total Hardware Domination](https://totalhardwaredomination.uk/). It is helping us accelerate compatibility in areas relevant to iOS development. Thank you!
@@ -103,3 +107,5 @@ We have received an LLM sponsorship from [Total Hardware Domination](https://tot
 We're making significant progress in this area, both in building iOS applications and in running them in the iOS Simulator. It's still too early to show any cool screenshots, though, so stay tuned.
 
 If you'd like to help us move faster, providing LLM accounts (seats) to the project is currently the most helpful thing you can do to accelerate our progress.
+
+If seats aren't an option for you, you can also support the project financially through our [OpenCollective](https://opencollective.com/darlinghq). The funds will be used to cover infrastructure and hosting costs, and perhaps LLM costs.
