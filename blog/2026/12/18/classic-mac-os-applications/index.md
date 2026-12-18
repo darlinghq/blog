@@ -86,7 +86,7 @@ Xcode is one of the hardest applications we could aim for. It uses a huge part o
 
 A contributor spent about two months working on Xcode support in a fork. The result was far too large for us to merge as it was, but it showed us a lot, and we have been bringing the good parts of that work in as small, incremental improvements that we can review and test one at a time. We welcome contributions, but please keep them small: a focused change is much easier for us to review, test and merge than a large one.
 
-In our [last post](../../03/steam-webkit-and-the-road-to-mac-os-9/index.md), Xcode 26.3 had just started up and shown its welcome window, and it was still relying on native Apple libraries from the library cache. Two weeks later, it opens a project and draws its source editor:
+In our [last post](../../03/steam-webkit-and-the-road-to-mac-os-9/index.md), Xcode 26.3 had just started up and shown its welcome window, and it was still relying on native Apple libraries from the library cache for many libraries that Darling has, but that weren't yet good enough to run it. Two weeks later, it opens a project and draws its source editor:
 
 ![Xcode 26.3 showing a Swift source file under Darling](./xcode-editor.png)
 
