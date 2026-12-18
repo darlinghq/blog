@@ -1,7 +1,7 @@
 ---
 title: 'Classic Mac OS Applications in Darling'
 authors: [LubosD, cristim]
-tags: [progress, games]
+tags: [progress, games, xcode, appkit, arm64, appdb]
 ---
 
 It's been a busy two weeks. Darling can now run classic Mac OS applications, from System 1 through Mac OS 9, thanks to a new PowerPC JIT and support for 68k executables. We also ship Apple's Chess.app, run ARM64 applications on x86-64 hosts, publish nightly builds, support the Raspberry Pi 3 and newer, and no longer need 32-bit x86 libraries on the host. On the Xcode front, Xcode 26.3 now opens projects, draws its source editor, builds a simple program and starts about three times faster than it did. Meanwhile, the AppDB keeps growing thanks to your reports. Read on for the details, screenshots included.
