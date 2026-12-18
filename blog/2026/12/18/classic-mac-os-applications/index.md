@@ -94,9 +94,9 @@ You can see the navigator, the jump bar, the toolbar and the first lines of a Sw
 
 There is also a change you can't see. Until recently, Xcode only ran with a large set of libraries imported from a macOS dyld shared cache. Darling has its own version of 471 of those libraries, and none of them are imported anymore: in the run above, Xcode uses Darling's own copy of every one of them. Private frameworks that Darling doesn't have yet still come from the dyld cache, and our libraries still miss some symbols and stubs that the cached frameworks expect. We're filling those in and adding more private frameworks as we go. As with the rest of Darling, this work is based on public SDK headers, documentation and black-box observation of behavior.
 
-Xcode can also build macOS programs from its GUI now. Choosing Product > Build compiles, links and signs a Swift command-line tool, and the resulting binary runs under Darling. Getting there took fixes in several places, for example in UniformTypeIdentifiers ([darling#4053](https://github.com/darlinghq/darling/pull/4053)) and in Foundation's hash tables ([darling-foundation#350](https://github.com/darlinghq/darling-foundation/pull/350)).
+Xcode can also build macOS programs from its GUI now. Choosing Product > Build compiles, links and signs a Swift command-line tool, and the resulting binary runs under Darling. Getting there took fixes in several places.
 
-Startup was also painfully slow. We've done a lot of performance work since, across the dynamic linker, AppKit and the system libraries, and Xcode now starts about three times faster than it did. More of those fixes are on the way.
+Startup was also painfully slow. From a cold start, Xcode took 52.4 seconds to show its editor window. We've done a lot of performance work since, across the dynamic linker, AppKit and the system libraries, and that is down to 17.6 seconds with the fixes merged so far, or 13.8 seconds in a local build that also includes fixes still under review and compiles the core libraries with optimizations. For comparison, Xcode on an M1 Pro Mac shows a project window in about 5.6 seconds. That's a different machine, so take it as a rough reference, but it shows we're not there yet. More fixes are on the way.
 
 ## AppDB
 
