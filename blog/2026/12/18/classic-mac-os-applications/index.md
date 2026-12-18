@@ -90,7 +90,7 @@ In our [last post](../../03/steam-webkit-and-the-road-to-mac-os-9/index.md), Xco
 
 ![Xcode 26.3 showing a Swift source file under Darling](./xcode-editor.png)
 
-You can see the navigator, the jump bar, the toolbar and the first lines of a Swift file with syntax colouring. Darling's AppKit and SwiftUI now render Xcode's windows, and what remains are relatively minor glitches, like the garbled placeholder in the navigator's filter field at the bottom left. To be fair, this screenshot comes from a build that includes fixes which are not all merged yet, but they are on their way and we keep making progress.
+Darling's AppKit and SwiftUI now render Xcode's windows, and what remains are relatively minor glitches, like the garbled placeholder in the navigator's filter field at the bottom left. To be fair, this screenshot comes from a build that includes fixes which are not all merged yet, but they are on their way and we keep making progress.
 
 There is also a change you can't see. Until recently, Xcode only ran with a large set of libraries imported from a macOS dyld shared cache. Darling has its own version of 471 of those libraries, and none of them are imported anymore: in the run above, Xcode uses Darling's own copy of every one of them. Private frameworks that Darling doesn't have yet still come from the dyld cache, and our libraries still miss some symbols and stubs that the cached frameworks expect. We're filling those in and adding more private frameworks as we go. As with the rest of Darling, this work is based on public SDK headers, documentation and black-box observation of behavior.
 
