@@ -1,6 +1,6 @@
 ---
 title: 'Classic Mac OS Applications, ARM64 on x86-64 and Xcode Progress'
-authors: [LubosD, cristim]
+authors: [LubosD, cristim, bobbyshop-vui]
 tags: [progress, games, xcode, appkit, arm64, appdb]
 ---
 
@@ -84,7 +84,7 @@ Darling no longer needs 32-bit x86 dependencies on the host. We have added suppo
 
 Xcode is one of the hardest applications we could aim for. It uses a huge part of macOS, so getting it to work is a long and slow process, but every bug we fix along the way helps other applications too.
 
-A contributor spent about two months working on Xcode support in a fork. The result was far too large for us to merge as it was, but it showed us a lot, and we have been bringing the good parts of that work in as small, incremental improvements that we can review and test one at a time. We welcome contributions, but please keep them small: a focused change is much easier for us to review, test and merge than a large one.
+A contributor (bobbyshop-vui) spent about two months working on Xcode support in a fork. The result was far too large for us to merge as it was, but it showed us a lot, and we have been bringing the good parts of that work in as small, incremental improvements that we can review and test one at a time. We welcome contributions, but please keep them small: a focused change is much easier for us to review, test and merge than a large one.
 
 In our [last post](/2026/12/03/steam-webkit-and-the-road-to-mac-os-9), Xcode 26.3 had just started up and shown its welcome window, and it was still relying on native Apple libraries from the library cache for many libraries that Darling has, but that weren't yet good enough to run it. Two weeks later, it opens a project and draws its source editor:
 
@@ -99,6 +99,29 @@ Xcode can also build programs now. Choosing Product > Build in the GUI compiles,
 Startup was also painfully slow. From a cold start, Xcode took 52.4 seconds to show its editor window. We've done a lot of performance work since, across the dynamic linker, AppKit and the system libraries, and that is down to 17.6 seconds with the fixes we have kept so far, or 13.8 seconds in a local build that also compiles the core libraries with optimizations. For comparison, Xcode on an M1 Pro Mac shows a project window in about 5.6 seconds. That's a different machine, so take it as a rough reference, but it shows we're not there yet. More fixes are on the way.
 
 Very little of this work is specific to Xcode. Most of the fixes for UI correctness and performance went into AppKit, the SwiftUI support and the core system libraries, so they should help many other applications too.
+
+### Toward Running Without the dyld Cache
+
+Our goal is for Xcode to run entirely on Darling's own frameworks, so that nothing has to be imported from a macOS dyld shared cache anymore. Since the run shown above, we have kept working through what still stands in the way.
+
+The work follows a simple loop. Xcode 26 binaries use chained fixups, so every non-weak symbol they import must resolve when they are loaded. If one is missing, the plug-in that needs it fails to load, and dyld names the first missing symbol. We run Xcode, read which plug-in failed and why, implement the missing API in the Darling framework where it belongs, and run it again.
+
+Most of what turns up is documented API, which we implement from Apple's public documentation and headers. Some of it isn't: Xcode and the frameworks it uses also call functions that are exported but undocumented. For those, we write small black-box test programs that call the function on a real Mac, both natively on Apple silicon and under Rosetta, and record what comes back. That tells us what the function does without looking at Apple's code, and the observations become the tests for our implementation.
+
+Recent pieces include:
+
+- **Metal:** the exported helpers that Xcode's GPU tools use to name and describe data types and pixel formats, check whether the validation layer is enabled and locate the shader cache. Pixel format capabilities are derived from what the Vulkan driver actually supports, through [Indium](https://github.com/darlinghq/indium), rather than copied from a particular Apple GPU.
+- **Accelerate, libm and simd:** vDSP single/double precision conversion, `__sinpi`, `__cospi` and `__tanpi`, and the vector `round` functions behind `<simd/math.h>`.
+- **Constants** that Xcode's plug-ins import from AVFoundation, Core Media, Core Animation, Core Image and Model I/O.
+
+Some of these are still under review or on their way upstream.
+
+### What's Still Missing
+
+- **SceneKit** is the next blocker. It needs half-precision vector encoding in vImage, several Core Graphics color conversion functions, a display color space lookup and an OpenGL context sharing query. These are undocumented, so we are collecting black-box observations for them first.
+- **SwiftUI:** Xcode's plug-ins still import about 580 SwiftUI symbols that Darling's SwiftUI support doesn't provide yet, from `AppStorage` initializers to `DatePicker`, `HSplitView` and `VSplitView`.
+- **Stability:** with these plug-ins failing to load, Xcode currently crashes a few seconds into startup. That is the next thing we'll debug once SceneKit loads.
+- **Private frameworks** that Darling doesn't implement yet have to be written before the cache can go away entirely.
 
 ## AppDB
 
