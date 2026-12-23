@@ -114,7 +114,7 @@ Recent pieces include:
 - **Accelerate, libm and simd:** vDSP single/double precision conversion, `__sinpi`, `__cospi` and `__tanpi`, and the vector `round` functions behind `<simd/math.h>`.
 - **Constants** that Xcode's plug-ins import from AVFoundation, Core Media, Core Animation, Core Image and Model I/O.
 
-Some of these are still under review or on their way upstream.
+Some of these parts may still be waiting in pull requests, for example [Metal](https://github.com/darlinghq/darling-metal/pulls), [vDSP](https://github.com/darlinghq/darling/pull/4934) and [libm](https://github.com/darlinghq/darling/pull/4935).
 
 ### What's Still Missing
 
